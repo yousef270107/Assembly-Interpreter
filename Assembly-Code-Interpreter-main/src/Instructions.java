@@ -15,19 +15,171 @@ public class Instructions {
         }
     }
 
-    public static void mov(ArrayList<String> instruction, int counter){}
+    public static void mov(ArrayList<String> instruction, int counter){
+     if (instruction.size() != 3) {
+        throw new AssemblySyntaxError("MOV requires 2 operands at instruction " + counter);
+    }
 
-    public static void add(ArrayList<String> instruction, int counter){}
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int value = Integer.parseInt(instruction.get(2));
 
-    public static void sub(ArrayList<String> instruction, int counter){}
+    Main.registers[rx] = value;
 
-    public static void mul(ArrayList<String> instruction, int counter){}
+    System.out.println("[Line " + (counter + 1) + "] MOV "
+            + instruction.get(1) + ", " + instruction.get(2)
+            + " | " + instruction.get(1) + " = " + Main.registers[rx]);
+    }
 
-    public static void div(ArrayList<String> instruction, int counter){}
+    public static void add(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("ADD requires 3 operands at instruction " + counter);
+    }
 
-    public static void and(ArrayList<String> instruction, int counter){}
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
+    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
 
-    public static void or(ArrayList<String> instruction, int counter){}
+    int result = Main.registers[ry] + Main.registers[rz];
+
+    Main.registers[rx] = result;
+
+    Main.Z = false;
+    Main.N = false;
+
+    if (result == 0) {
+        Main.Z = true;
+    } else if (result < 0) {
+        Main.N = true;
+    }
+
+    System.out.println("[Line " + (counter + 1) + "] ADD "
+            + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
+            + " | " + instruction.get(1) + " = " + result
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+    }
+
+    public static void sub(ArrayList<String> instruction, int counter){if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("SUB requires 3 operands at instruction " + counter);
+    }
+
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
+    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+
+    int result = Main.registers[ry] - Main.registers[rz];
+
+    Main.registers[rx] = result;
+
+    Main.Z = false;
+    Main.N = false;
+
+    if (result == 0) {
+        Main.Z = true;
+    } else if (result < 0) {
+        Main.N = true;
+    }
+
+    System.out.println("[Line " + (counter + 1) + "] SUB "
+            + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
+            + " | " + instruction.get(1) + " = " + result
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+        }
+
+    public static void mul(ArrayList<String> instruction, int counter){
+         if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("MUL requires 3 operands at instruction " + counter);
+    }
+
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
+    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+
+    int result = Main.registers[ry] * Main.registers[rz];
+
+    Main.registers[rx] = result;
+
+    Main.Z = false;
+    Main.N = false;
+
+    if (result == 0) {
+        Main.Z = true;
+    } else if (result < 0) {
+        Main.N = true;
+    }
+
+    System.out.println("[Line " + (counter + 1) + "] MUL "
+            + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
+            + " | " + instruction.get(1) + " = " + result
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+    }
+
+    public static void div(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("DIV requires 3 operands at instruction " + counter);
+    }
+
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
+    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+
+    if (Main.registers[rz] == 0) {
+        throw new AssemblySyntaxError("Division by zero at instruction " + counter);
+    }
+
+    int result = Main.registers[ry] / Main.registers[rz];
+
+    Main.registers[rx] = result;
+
+    Main.Z = false;
+    Main.N = false;
+
+    if (result == 0) {
+        Main.Z = true;
+    } else if (result < 0) {
+        Main.N = true;
+    }
+
+    System.out.println("[Line " + (counter + 1) + "] DIV "
+            + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
+            + " | " + instruction.get(1) + " = " + result
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+    }
+
+    public static void and(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("AND requires 3 operands at instruction " + counter);
+    }
+
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
+    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+
+    int result = Main.registers[ry] & Main.registers[rz];
+
+    Main.registers[rx] = result;
+
+    System.out.println("[Line " + (counter + 1) + "] AND "
+            + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
+            + " | " + instruction.get(1) + " = " + result);
+    }
+
+    public static void or(ArrayList<String> instruction, int counter){
+         if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("OR requires 3 operands at instruction " + counter);
+    }
+
+    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
+    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+
+    int result = Main.registers[ry] | Main.registers[rz];
+
+    Main.registers[rx] = result;
+
+    System.out.println("[Line " + (counter + 1) + "] OR "
+            + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
+            + " | " + instruction.get(1) + " = " + result);
+    }
 
     public static void xor(ArrayList<String> instruction, int counter){}
 
