@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Instructions {
-    private static int gitRegisterIndex(String r , int countr){
+    private static int getRegisterIndex(String r , int counter){
         switch(r){
             case "R0" : return 0;
             case "R1" : return 1;
@@ -11,7 +11,16 @@ public class Instructions {
             case "R5" : return 5;
             case "R6" : return 6;
             case "R7" : return 7;
-            default: throw new AssemblySyntaxError("Invalid Register Name in instruction "+countr);
+            default: throw new AssemblySyntaxError("Invalid Register Name in instruction "+counter);
+        }
+    }
+
+    private static int getImmediateOrRegister(String operand, int counter) {
+        try {
+            return Integer.parseInt(operand);
+        } catch (NumberFormatException e) {
+            int index = getRegisterIndex(operand, counter);
+            return Main.registers[index];
         }
     }
 
@@ -20,14 +29,14 @@ public class Instructions {
         throw new AssemblySyntaxError("MOV requires 2 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
     int value = Integer.parseInt(instruction.get(2));
 
     Main.registers[rx] = value;
 
-    System.out.println("[Line " + (counter + 1) + "] MOV "
+   /* System.out.println("[Line " + (counter + 1) + "] MOV "
             + instruction.get(1) + ", " + instruction.get(2)
-            + " | " + instruction.get(1) + " = " + Main.registers[rx]);
+            + " | " + instruction.get(1) + " = " + Main.registers[rx]);*/
     }
 
     public static void add(ArrayList<String> instruction, int counter){
@@ -35,11 +44,11 @@ public class Instructions {
         throw new AssemblySyntaxError("ADD requires 3 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
-    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
-    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
+    int ry = getImmediateOrRegister(instruction.get(2), counter);
+    int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    int result = Main.registers[ry] + Main.registers[rz];
+    int result = ry+rz;
 
     Main.registers[rx] = result;
 
@@ -52,21 +61,21 @@ public class Instructions {
         Main.N = true;
     }
 
-    System.out.println("[Line " + (counter + 1) + "] ADD "
+    /*System.out.println("[Line " + (counter + 1) + "] ADD "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
     }
 
     public static void sub(ArrayList<String> instruction, int counter){if (instruction.size() != 4) {
         throw new AssemblySyntaxError("SUB requires 3 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
-    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
-    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
+    int ry = getImmediateOrRegister(instruction.get(2), counter);
+    int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    int result = Main.registers[ry] - Main.registers[rz];
+    int result = ry-rz;
 
     Main.registers[rx] = result;
 
@@ -79,10 +88,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    System.out.println("[Line " + (counter + 1) + "] SUB "
+    /*System.out.println("[Line " + (counter + 1) + "] SUB "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
         }
 
     public static void mul(ArrayList<String> instruction, int counter){
@@ -90,11 +99,11 @@ public class Instructions {
         throw new AssemblySyntaxError("MUL requires 3 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
-    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
-    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
+    int ry = getImmediateOrRegister(instruction.get(2), counter);
+    int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    int result = Main.registers[ry] * Main.registers[rz];
+    int result = ry*rz;
 
     Main.registers[rx] = result;
 
@@ -107,10 +116,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    System.out.println("[Line " + (counter + 1) + "] MUL "
+    /*System.out.println("[Line " + (counter + 1) + "] MUL "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
     }
 
     public static void div(ArrayList<String> instruction, int counter){
@@ -118,15 +127,15 @@ public class Instructions {
         throw new AssemblySyntaxError("DIV requires 3 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
-    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
-    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
+    int ry = getImmediateOrRegister(instruction.get(2), counter);
+    int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    if (Main.registers[rz] == 0) {
+    if (rz==0) {
         throw new AssemblySyntaxError("Division by zero at instruction " + counter);
     }
 
-    int result = Main.registers[ry] / Main.registers[rz];
+    int result = ry/rz;
 
     Main.registers[rx] = result;
 
@@ -139,10 +148,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    System.out.println("[Line " + (counter + 1) + "] DIV "
+    /*System.out.println("[Line " + (counter + 1) + "] DIV "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
     }
 
     public static void and(ArrayList<String> instruction, int counter){
@@ -150,17 +159,17 @@ public class Instructions {
         throw new AssemblySyntaxError("AND requires 3 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
-    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
-    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
+    int ry = getImmediateOrRegister(instruction.get(2), counter);
+    int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    int result = Main.registers[ry] & Main.registers[rz];
+    int result = ry&rz;
 
     Main.registers[rx] = result;
 
-    System.out.println("[Line " + (counter + 1) + "] AND "
+    /*System.out.println("[Line " + (counter + 1) + "] AND "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
-            + " | " + instruction.get(1) + " = " + result);
+            + " | " + instruction.get(1) + " = " + result);*/
     }
 
     public static void or(ArrayList<String> instruction, int counter){
@@ -168,31 +177,75 @@ public class Instructions {
         throw new AssemblySyntaxError("OR requires 3 operands at instruction " + counter);
     }
 
-    int rx = gitRegisterIndex(instruction.get(1).toUpperCase(), counter);
-    int ry = gitRegisterIndex(instruction.get(2).toUpperCase(), counter);
-    int rz = gitRegisterIndex(instruction.get(3).toUpperCase(), counter);
+    int rx = getRegisterIndex(instruction.get(1), counter);
+    int ry = getImmediateOrRegister(instruction.get(2), counter);
+    int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    int result = Main.registers[ry] | Main.registers[rz];
+    int result = ry|rz;
 
     Main.registers[rx] = result;
 
-    System.out.println("[Line " + (counter + 1) + "] OR "
+    /*System.out.println("[Line " + (counter + 1) + "] OR "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
-            + " | " + instruction.get(1) + " = " + result);
+            + " | " + instruction.get(1) + " = " + result);*/
     }
 
-    public static void xor(ArrayList<String> instruction, int counter){}
+    public static void xor(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 4) {
+            throw new AssemblySyntaxError("XOR requires 3 operands at instruction " + counter);
+        }
+        int rx = getRegisterIndex(instruction.get(1), counter);
+        int ry = getImmediateOrRegister(instruction.get(2), counter);
+        int rz = getImmediateOrRegister(instruction.get(3), counter);
 
-    public static void not(ArrayList<String> instruction, int counter){}
+        int result = ry^rz;
+        Main.registers[rx] = result;
 
-    public static void shl(ArrayList<String> instruction, int counter){}
+        //System.out.println("[Line " + (counter + 1) + "] XOR " + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3) + " | " + instruction.get(1) + " = " + result);
+    }
 
-    public static void shr(ArrayList<String> instruction, int counter){}
+    public static void not(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 3) {
+            throw new AssemblySyntaxError("NOT requires 2 operands at instruction " + counter);
+        }
+        int rx = getRegisterIndex(instruction.get(1), counter);
+        int ry = getImmediateOrRegister(instruction.get(2), counter);
+
+        int result = ~ry;
+        Main.registers[rx] = result;
+
+        //System.out.println("[Line " + (counter + 1) + "] NOT " + instruction.get(1) + ", " + instruction.get(2) + " | " + instruction.get(1) + " = " + result);
+    }
+
+    public static void shl(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 4) {
+            throw new AssemblySyntaxError("SHL requires 3 operands at instruction " + counter);
+        }
+        int rx = getRegisterIndex(instruction.get(1), counter);
+        int ry = getImmediateOrRegister(instruction.get(2), counter);
+        int n = Integer.parseInt(instruction.get(3));
+
+        int result = ry << n;
+        Main.registers[rx] = result;
+
+        //System.out.println("[Line " + (counter + 1) + "] SHL " + instruction.get(1) + ", " + instruction.get(2) + ", " + n + " | " + instruction.get(1) + " = " + result);
+    }
+
+    public static void shr(ArrayList<String> instruction, int counter){
+        if (instruction.size() != 4) {
+        throw new AssemblySyntaxError("SHR requires 3 operands at instruction " + counter);
+        }
+        int rx = getRegisterIndex(instruction.get(1).toUpperCase(), counter);
+        int ry = getImmediateOrRegister(instruction.get(2).toUpperCase(), counter);
+        int n = Integer.parseInt(instruction.get(3));
+        Main.registers[rx] = ry >> n;
+        //System.out.println("[Line " + (counter + 1) + "] SHR " + instruction.get(1) + ", " + instruction.get(2) + " | " + instruction.get(1) + " = " + Main.registers[rx]);
+    }
 
     public static void load(ArrayList<String> instruction, int counter){
         if (instruction.size() < 3)
             throw new AssemblySyntaxError("LOAD requires 2 operands at instruction " + counter);
-        int rx = gitRegisterIndex(instruction.get(1), counter);
+        int rx = getRegisterIndex(instruction.get(1), counter);
         int address;
         try {
             address = Integer.parseInt(instruction.get(2));
@@ -202,13 +255,13 @@ public class Instructions {
         if (address < 0 || address > 255)
             throw new AssemblySyntaxError("Invalid memory address " + address + " at instruction " + counter);
         Main.registers[rx] = Main.memory[address];
-        System.out.println("[Line " + (counter + 1) + "] LOAD " + instruction.get(1) + ", " + address + " | " + instruction.get(1) + " = " + Main.registers[rx]);
+        //System.out.println("[Line " + (counter + 1) + "] LOAD " + instruction.get(1) + ", " + address + " | " + instruction.get(1) + " = " + Main.registers[rx]);
     }
 
     public static void store(ArrayList<String> instruction, int counter){
         if (instruction.size() < 3)
             throw new AssemblySyntaxError("STORE requires 2 operands at instruction " + counter);
-        int rx = gitRegisterIndex(instruction.get(1), counter);
+        int rx = getRegisterIndex(instruction.get(1), counter);
         int address;
         try {
             address = Integer.parseInt(instruction.get(2));
@@ -218,21 +271,21 @@ public class Instructions {
         if (address < 0 || address > 255)
             throw new AssemblySyntaxError("Invalid memory address " + address + " at instruction " + counter);
         Main.memory[address] = Main.registers[rx];
-        System.out.println("[Line " + (counter + 1) + "] STORE " + instruction.get(1) + ", " + address + " | Memory[" + address + "] = " + Main.memory[address]);
+        //System.out.println("[Line " + (counter + 1) + "] STORE " + instruction.get(1) + ", " + address + " | Memory[" + address + "] = " + Main.memory[address]);
     }
 
     public static void cmp(ArrayList<String> instruction, int counter){
         if (instruction.size() < 3)
             throw new AssemblySyntaxError("CMP requires 2 operands at instruction " + counter);
-        int rx = gitRegisterIndex(instruction.get(1), counter);
-        int ry = gitRegisterIndex(instruction.get(2), counter);
+        int rx = getImmediateOrRegister(instruction.get(1), counter);
+        int ry = getImmediateOrRegister(instruction.get(2), counter);
         Main.Z = false;
         Main.N = false;
-        if (Main.registers[rx] == Main.registers[ry])
+        if (rx==ry)
             Main.Z = true;
-        else if (Main.registers[rx] < Main.registers[ry])
+        else if (rx<ry)
             Main.N = true;
-        System.out.println("[Line " + (counter + 1) + "] CMP " + instruction.get(1) + ", " + instruction.get(2) + " | Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0));
+        //System.out.println("[Line " + (counter + 1) + "] CMP " + instruction.get(1) + ", " + instruction.get(2) + " | Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0));
     }
 
     public static void jmp(ArrayList<String> instruction, int counter){
@@ -242,7 +295,7 @@ public class Instructions {
         if (!Main.labels.containsKey(labelName))
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         Main.pc = Main.labels.get(labelName);
-        System.out.println("[Line " + (counter + 1) + "] JMP " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+        //System.out.println("[Line " + (counter + 1) + "] JMP " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
     }
 
     public static void jz(ArrayList<String> instruction, int counter){
@@ -253,9 +306,9 @@ public class Instructions {
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         if (Main.Z) {
             Main.pc = Main.labels.get(labelName);
-            System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+            //System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
         } else {
-            System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump not taken");
+            //System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump not taken");
         }
     }
 
@@ -267,9 +320,9 @@ public class Instructions {
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         if (Main.N) {
             Main.pc = Main.labels.get(labelName);
-            System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+            //System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
         } else {
-            System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump not taken");
+            //System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump not taken");
         }
     }
 
@@ -281,21 +334,20 @@ public class Instructions {
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         if (!Main.Z) {
             Main.pc = Main.labels.get(labelName);
-            System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+            //System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
         } else {
-            System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump not taken");
+            //System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump not taken");
         }
     }
 
     public static void print(ArrayList<String> instruction, int counter){
         if (instruction.size() < 2)
             throw new AssemblySyntaxError("PRINT requires a register operand at instruction " + counter);
-        int rx = gitRegisterIndex(instruction.get(1), counter);
-        System.out.println("[Line " + (counter + 1) + "] PRINT " + instruction.get(1) + " | " + instruction.get(1) + " = " + Main.registers[rx]);
-    }
+        int rx = getRegisterIndex(instruction.get(1), counter);
+        System.out.println(instruction.get(1) + "=" + Main.registers[rx]);    }
 
     public static void halt(ArrayList<String> instruction, int counter){
-        System.out.println("[Line " + (counter + 1) + "] HALT");
+        //System.out.println("[Line " + (counter + 1) + "] HALT");
         throw new HaltException();
     }
 
