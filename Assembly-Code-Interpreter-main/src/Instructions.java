@@ -30,13 +30,13 @@ public class Instructions {
     }
 
     int rx = getRegisterIndex(instruction.get(1), counter);
-    int value = Integer.parseInt(instruction.get(2));
+    int value = getImmediateOrRegister(instruction.get(2), counter);
 
     Main.registers[rx] = value;
 
-   /* System.out.println("[Line " + (counter + 1) + "] MOV "
+    System.out.println("[Line " + (counter + 1) + "] MOV "
             + instruction.get(1) + ", " + instruction.get(2)
-            + " | " + instruction.get(1) + " = " + Main.registers[rx]);*/
+            + " | " + instruction.get(1) + " = " + Main.registers[rx]);
     }
 
     public static void add(ArrayList<String> instruction, int counter){
@@ -61,10 +61,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    /*System.out.println("[Line " + (counter + 1) + "] ADD "
+    System.out.println("[Line " + (counter + 1) + "] ADD "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
     }
 
     public static void sub(ArrayList<String> instruction, int counter){if (instruction.size() != 4) {
@@ -88,10 +88,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    /*System.out.println("[Line " + (counter + 1) + "] SUB "
+    System.out.println("[Line " + (counter + 1) + "] SUB "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
         }
 
     public static void mul(ArrayList<String> instruction, int counter){
@@ -116,10 +116,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    /*System.out.println("[Line " + (counter + 1) + "] MUL "
+    System.out.println("[Line " + (counter + 1) + "] MUL "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
     }
 
     public static void div(ArrayList<String> instruction, int counter){
@@ -148,10 +148,10 @@ public class Instructions {
         Main.N = true;
     }
 
-    /*System.out.println("[Line " + (counter + 1) + "] DIV "
+    System.out.println("[Line " + (counter + 1) + "] DIV "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
             + " | " + instruction.get(1) + " = " + result
-            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");*/
+            + " (Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0) + ")");
     }
 
     public static void and(ArrayList<String> instruction, int counter){
@@ -167,9 +167,9 @@ public class Instructions {
 
     Main.registers[rx] = result;
 
-    /*System.out.println("[Line " + (counter + 1) + "] AND "
+    System.out.println("[Line " + (counter + 1) + "] AND "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
-            + " | " + instruction.get(1) + " = " + result);*/
+            + " | " + instruction.get(1) + " = " + result);
     }
 
     public static void or(ArrayList<String> instruction, int counter){
@@ -185,9 +185,9 @@ public class Instructions {
 
     Main.registers[rx] = result;
 
-    /*System.out.println("[Line " + (counter + 1) + "] OR "
+    System.out.println("[Line " + (counter + 1) + "] OR "
             + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3)
-            + " | " + instruction.get(1) + " = " + result);*/
+            + " | " + instruction.get(1) + " = " + result);
     }
 
     public static void xor(ArrayList<String> instruction, int counter){
@@ -201,7 +201,7 @@ public class Instructions {
         int result = ry^rz;
         Main.registers[rx] = result;
 
-        //System.out.println("[Line " + (counter + 1) + "] XOR " + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3) + " | " + instruction.get(1) + " = " + result);
+        System.out.println("[Line " + (counter + 1) + "] XOR " + instruction.get(1) + ", " + instruction.get(2) + ", " + instruction.get(3) + " | " + instruction.get(1) + " = " + result);
     }
 
     public static void not(ArrayList<String> instruction, int counter){
@@ -214,7 +214,7 @@ public class Instructions {
         int result = ~ry;
         Main.registers[rx] = result;
 
-        //System.out.println("[Line " + (counter + 1) + "] NOT " + instruction.get(1) + ", " + instruction.get(2) + " | " + instruction.get(1) + " = " + result);
+        System.out.println("[Line " + (counter + 1) + "] NOT " + instruction.get(1) + ", " + instruction.get(2) + " | " + instruction.get(1) + " = " + result);
     }
 
     public static void shl(ArrayList<String> instruction, int counter){
@@ -228,7 +228,7 @@ public class Instructions {
         int result = ry << n;
         Main.registers[rx] = result;
 
-        //System.out.println("[Line " + (counter + 1) + "] SHL " + instruction.get(1) + ", " + instruction.get(2) + ", " + n + " | " + instruction.get(1) + " = " + result);
+        System.out.println("[Line " + (counter + 1) + "] SHL " + instruction.get(1) + ", " + instruction.get(2) + ", " + n + " | " + instruction.get(1) + " = " + result);
     }
 
     public static void shr(ArrayList<String> instruction, int counter){
@@ -239,7 +239,7 @@ public class Instructions {
         int ry = getImmediateOrRegister(instruction.get(2).toUpperCase(), counter);
         int n = Integer.parseInt(instruction.get(3));
         Main.registers[rx] = ry >> n;
-        //System.out.println("[Line " + (counter + 1) + "] SHR " + instruction.get(1) + ", " + instruction.get(2) + " | " + instruction.get(1) + " = " + Main.registers[rx]);
+        System.out.println("[Line " + (counter + 1) + "] SHR " + instruction.get(1) + ", " + instruction.get(2) + " | " + instruction.get(1) + " = " + Main.registers[rx]);
     }
 
     public static void load(ArrayList<String> instruction, int counter){
@@ -255,7 +255,7 @@ public class Instructions {
         if (address < 0 || address > 255)
             throw new AssemblySyntaxError("Invalid memory address " + address + " at instruction " + counter);
         Main.registers[rx] = Main.memory[address];
-        //System.out.println("[Line " + (counter + 1) + "] LOAD " + instruction.get(1) + ", " + address + " | " + instruction.get(1) + " = " + Main.registers[rx]);
+        System.out.println("[Line " + (counter + 1) + "] LOAD " + instruction.get(1) + ", " + address + " | " + instruction.get(1) + " = " + Main.registers[rx]);
     }
 
     public static void store(ArrayList<String> instruction, int counter){
@@ -271,7 +271,7 @@ public class Instructions {
         if (address < 0 || address > 255)
             throw new AssemblySyntaxError("Invalid memory address " + address + " at instruction " + counter);
         Main.memory[address] = Main.registers[rx];
-        //System.out.println("[Line " + (counter + 1) + "] STORE " + instruction.get(1) + ", " + address + " | Memory[" + address + "] = " + Main.memory[address]);
+        System.out.println("[Line " + (counter + 1) + "] STORE " + instruction.get(1) + ", " + address + " | Memory[" + address + "] = " + Main.memory[address]);
     }
 
     public static void cmp(ArrayList<String> instruction, int counter){
@@ -285,7 +285,7 @@ public class Instructions {
             Main.Z = true;
         else if (rx<ry)
             Main.N = true;
-        //System.out.println("[Line " + (counter + 1) + "] CMP " + instruction.get(1) + ", " + instruction.get(2) + " | Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0));
+        System.out.println("[Line " + (counter + 1) + "] CMP " + instruction.get(1) + ", " + instruction.get(2) + " | Z=" + (Main.Z ? 1 : 0) + ", N=" + (Main.N ? 1 : 0));
     }
 
     public static void jmp(ArrayList<String> instruction, int counter){
@@ -295,7 +295,7 @@ public class Instructions {
         if (!Main.labels.containsKey(labelName))
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         Main.pc = Main.labels.get(labelName);
-        //System.out.println("[Line " + (counter + 1) + "] JMP " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+        System.out.println("[Line " + (counter + 1) + "] JMP " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
     }
 
     public static void jz(ArrayList<String> instruction, int counter){
@@ -306,9 +306,9 @@ public class Instructions {
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         if (Main.Z) {
             Main.pc = Main.labels.get(labelName);
-            //System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+            System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
         } else {
-            //System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump not taken");
+            System.out.println("[Line " + (counter + 1) + "] JZ " + labelName + " | Jump not taken");
         }
     }
 
@@ -320,9 +320,9 @@ public class Instructions {
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         if (Main.N) {
             Main.pc = Main.labels.get(labelName);
-            //System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+            System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
         } else {
-            //System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump not taken");
+            System.out.println("[Line " + (counter + 1) + "] JN " + labelName + " | Jump not taken");
         }
     }
 
@@ -334,9 +334,9 @@ public class Instructions {
             throw new AssemblySyntaxError("Undefined label: " + labelName + " at instruction " + counter);
         if (!Main.Z) {
             Main.pc = Main.labels.get(labelName);
-            //System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
+            System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump taken -> Line " + (Main.pc + 1));
         } else {
-            //System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump not taken");
+            System.out.println("[Line " + (counter + 1) + "] JNZ " + labelName + " | Jump not taken");
         }
     }
 
@@ -344,10 +344,10 @@ public class Instructions {
         if (instruction.size() < 2)
             throw new AssemblySyntaxError("PRINT requires a register operand at instruction " + counter);
         int rx = getRegisterIndex(instruction.get(1), counter);
-        System.out.println(instruction.get(1) + "=" + Main.registers[rx]);    }
+        System.out.println("[Line " + (counter + 1) + "] PRINT " + instruction.get(1) + " | Output: " + Main.registers[rx]);}
 
     public static void halt(ArrayList<String> instruction, int counter){
-        //System.out.println("[Line " + (counter + 1) + "] HALT");
+        System.out.println("[Line " + (counter + 1) + "] HALT");
         throw new HaltException();
     }
 
